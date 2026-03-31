@@ -1,0 +1,27 @@
+name: Node.js CI Pipeline
+
+# 1. The Trigger: Run this pipeline every time code is pushed to the main branch
+on:
+  push:
+    branches: [ "main" ]
+
+# 2. The Job: What server are we using?
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    # 3. The Steps: What exactly are we doing?
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v3
+
+    - name: Set up Node.js
+      uses: actions/setup-node@v3
+      with:
+        node-version: '18.x'
+
+    - name: Install dependencies
+      run: npm install
+
+    - name: Run automated tests
+      run: npm test
